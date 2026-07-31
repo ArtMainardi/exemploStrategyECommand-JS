@@ -1,11 +1,66 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Demonstração - Command Pattern</title>
+    <link rel="stylesheet" href="command-style.css">
 </head>
 <body>
+
+    <header>
+        <button class="btn-voltar" onclick="voltar()">← Voltar</button>
+        <h1>Padrão Command na Prática</h1>
+        <p>Encapsulando solicitações como objetos para permitir Histórico e Desfazer (Undo)</p>
+    </header>
+
+    <main class="dashboard">
+        <section class="card config-card">
+            <h2>1. Configurar Veículo</h2>
+            <div class="form-group">
+                <label for="modeloCarro">Modelo do Carro:</label>
+                <input type="text" id="modeloCarro" value="Mustang GT" oninput="atualizarModelo()">
+            </div>
+
+            <h2>2. Invokers (Ações)</h2>
+            <div class="controls-grid">
+                <button class="btn-action btn-on" onclick="clicarLigar()">
+                    <span>⚡</span> Ligar Carro
+                </button>
+                <button class="btn-action btn-off" onclick="clicarDesligar()">
+                    <span>🛑</span> Desligar Carro
+                </button>
+            </div>
+
+            <div class="undo-group">
+                <button class="btn-action btn-undo" onclick="clicarUndo()">
+                    <span>↩️</span> Desfazer ÚLTIMO Comando (Undo)
+                </button>
+            </div>
+        </section>
+
+        <section class="card preview-card">
+            <h2>3. Receiver (Objeto Final)</h2>
+            <div class="car-display" id="carDisplay">
+                <div class="car-icon">🚗</div>
+                <h3 id="displayModelo">Mustang GT</h3>
+                <div class="status-badge" id="displayStatus">DESLIGADO</div>
+            </div>
+
+            <h2>4. Pilha de Histórico (Command Stack)</h2>
+            <div class="history-container">
+                <ul id="historyList" class="history-list">
+                    </ul>
+                <div id="emptyHistory" class="empty-history">Nenhum comando executado no histórico.</div>
+            </div>
+
+            <div class="architecture-info">
+                <strong>💡 O que aconteceu?</strong>
+                <p id="architectureText">Aguardando ação...</p>
+            </div>
+        </section>
+    </main>
+
     <script src="command-script.js"></script>
 </body>
 </html>

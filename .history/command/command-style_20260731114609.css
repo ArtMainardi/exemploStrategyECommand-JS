@@ -1,0 +1,214 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f4f7f6;
+    color: #333;
+    padding: 20px;
+    min-height: 100vh;
+}
+
+header {
+    max-width: 1000px;
+    margin: 0 auto 30px auto;
+    position: relative;
+    text-align: center;
+}
+
+.btn-voltar {
+    position: absolute;
+    left: 0;
+    top: 5px;
+    background: transparent;
+    border: 1px solid #ccc;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.btn-voltar:hover {
+    background: #e0e0e0;
+}
+
+.dashboard {
+    display: flex;
+    gap: 30px;
+    max-width: 1000px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    flex: 1;
+    min-width: 320px;
+}
+
+h2 {
+    font-size: 1.1rem;
+    color: #2c3e50;
+    margin-bottom: 15px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: #555;
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 1rem;
+}
+
+/* Botões Invoker */
+.controls-grid {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.undo-group {
+    margin-top: 10px;
+}
+
+.btn-action {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.1s, opacity 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: white;
+    width: 100%;
+}
+
+.btn-action:active {
+    transform: scale(0.98);
+}
+
+.btn-on { background-color: #27ae60; }
+.btn-on:hover { background-color: #219150; }
+
+.btn-off { background-color: #e74c3c; }
+.btn-off:hover { background-color: #c0392b; }
+
+.btn-undo { background-color: #8e44ad; }
+.btn-undo:hover { background-color: #71368a; }
+
+/* Display do Carro (Receiver) */
+.car-display {
+    background: #f8f9fa;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 20px;
+    transition: all 0.3s ease;
+}
+
+.car-icon {
+    font-size: 3rem;
+    margin-bottom: 5px;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 0.85rem;
+    background: #e2e8f0;
+    color: #64748b;
+    margin-top: 10px;
+}
+
+.car-display.ligado {
+    border-color: #27ae60;
+    background: #f0fff4;
+}
+
+.car-display.ligado .status-badge {
+    background: #27ae60;
+    color: white;
+}
+
+/* Pilha de Histórico */
+.history-container {
+    background: #1e293b;
+    border-radius: 8px;
+    padding: 15px;
+    min-height: 140px;
+    max-height: 180px;
+    overflow-y: auto;
+    margin-bottom: 15px;
+}
+
+.history-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column-reverse; /* Empilha visualmente (o mais recente no topo) */
+    gap: 8px;
+}
+
+.history-item {
+    background: #334155;
+    color: #f8fafc;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    font-family: monospace;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-left: 4px solid #38bdf8;
+}
+
+.history-item.item-ligar { border-left-color: #27ae60; }
+.history-item.item-desligar { border-left-color: #e74c3c; }
+
+.empty-history {
+    color: #64748b;
+    font-size: 0.85rem;
+    text-align: center;
+    margin-top: 40px;
+}
+
+/* Painel de Explicação */
+.architecture-info {
+    background: #ebf8ff;
+    border: 1px solid #bae6fd;
+    border-radius: 6px;
+    padding: 12px;
+    font-size: 0.85rem;
+    color: #0369a1;
+}
+
+.architecture-info p {
+    font-size: 0.85rem;
+    color: #0369a1;
+    margin-top: 4px;
+}

@@ -1,182 +1,250 @@
+// === PATTERN COMMAND ===
+
 // Classe do carro:
-class Carro{
-    constructor(modelo){
+class Carro {
+    constructor(modelo) {
         this.modelo = modelo;
         this.ligado = false;
     }
 }
 
 // Receiver:
-class CarroReceiver{
-    constructor(){
+class CarroReceiver {
+    constructor() {
         this.carro = null;
     }
 
-    // Métodos:
-    setCarro(carro){
+    setCarro(carro) {
         this.carro = carro;
     }
-    ligar(){
-        if(!this.carro.ligado){
+
+    ligar() {
+        if (!this.carro.ligado) {
             this.carro.ligado = true;
-            alert("O " +  this.carro.modelo + " foi ligado!");
             return true;
-        } else{
-            alert("O " +  this.carro.modelo + " já está ligado");
+        } else {
             return false;
         }
     }
-    desligar(){
-        if(this.carro.ligado){
+
+    desligar() {
+        if (this.carro.ligado) {
             this.carro.ligado = false;
-            alert("O " + this.carro.modelo+ " foi desligado.");
             return true;
-        } else{
-            alert("O " + this.carro.modelo + " já está desligado");
+        } else {
             return false;
         }
     }
 }
 
 // Interface do Command:
-class Command{
-    execute(){}
-    undo(){}
+class Command {
+    execute() {}
+    undo() {}
+    getNome() { return ""; }
 }
 
-// Comandos:
-class ComandoLigar extends Command{
-    constructor(receiver){
+// Comandos Concretos:
+class ComandoLigar extends Command {
+    constructor(receiver) {
         super();
         this.receiver = receiver;
     }
-    // Métodos:
-    execute(){ 
+
+    execute() { 
         return this.receiver.ligar();
     }
-    undo(){
+
+    undo() {
         return this.receiver.desligar();
+    }
+
+    getNome() {
+        return "ComandoLigar";
     }
 }
-class ComandoDesligar extends Command{
-    constructor(receiver){
+
+class ComandoDesligar extends Command {
+    constructor(receiver) {
         super();
         this.receiver = receiver;
     }
-    // Métodos:
-    execute(){
+
+    execute() {
         return this.receiver.desligar();
     }  
-    undo(){
+
+    undo() {
         return this.receiver.ligar();
+    }
+
+    getNome() {
+        return "ComandoDesligar";
     }
 }
 
 // Histórico:
-class Historico{
+class Historico {
     #comandos = [];
-    // Métodos:
-    adicionar(command){
+
+    adicionar(command) {
         this.#comandos.push(command);
     }
-    undo(){
-        if(this.#comandos.length > 0){
-            this.#comandos.pop().undo();
-        } else{
-            alert("Sem comandos para reverter!");
+
+    // CORREÇÃO: Retorna o objeto do comando desfeito para a interface tratar
+    undo() {
+        if (this.#comandos.length > 0) {
+            const comandoRemovido = this.#comandos.pop();
+            comandoRemovido.undo();
+            return comandoRemovido;
         }
+        return null;
     }
-    getHistorico(){
+
+    getHistorico() {
         return this.#comandos;
     }
 }
 
-// Interface dos Invokers:
-class Button{
-    click(){}
+// Invokers:
+class Button {
+    click() {}
 }
 
-// Invokers:
-class ActionButton extends Button{
-    constructor(command, historico){
+class ActionButton extends Button {
+    constructor(command, historico) {
         super();
         this.command = command;
         this.historico = historico;
     }
-    click(){
-        if(this.command.execute()){
+
+    // CORREÇÃO: Retorna true se a execução teve sucesso, false se não alterou estado
+    click() {
+        const comSucesso = this.command.execute();
+        if (comSucesso) {
             this.historico.adicionar(this.command);
+            return true;
         }
+        return false;
     }
 }
-class UndoButton extends Button{
-    constructor(historico){
+
+class UndoButton extends Button {
+    constructor(historico) {
         super();
         this.historico = historico;
     }
-    click(){
-        this.historico.undo();
+
+    // CORREÇÃO: Repassa o retorno do histórico (o comando desfeito)
+    click() {
+        return this.historico.undo();
     }
 }
 
 
+// === INTERFACE & BINDINGS ===
 
-// === MAIN ===
-// --- Criando os objetos do sistema ---
-// Histórico:
 const historico = new Historico();
-// Receiver:
 const receiver = new CarroReceiver();
-// Command:
+const meuCarro = new Carro("Mustang GT");
+receiver.setCarro(meuCarro);
+
 const ligarCommand = new ComandoLigar(receiver);
 const desligarCommand = new ComandoDesligar(receiver);
-// Invoker:
+
 const ligarButton = new ActionButton(ligarCommand, historico);
 const desligarButton = new ActionButton(desligarCommand, historico);
 const undoButton = new UndoButton(historico);
 
 
-// --- Criando Interface do Usuário ---
-// Criando o carro:
-let modelo = prompt("Digite o modelo do seu carro: ");
-let meuCarro = new Carro(modelo);
-receiver.setCarro(meuCarro);
+// Atualiza a tela baseada no estado do Carro e do Histórico
+function render() {
+    // 1. Atualiza Status do Carro
+    const carDisplay = document.getElementById("carDisplay");
+    const displayStatus = document.getElementById("displayStatus");
+    const displayModelo = document.getElementById("displayModelo");
 
-// Menu:
-let escolha;
-do{
-    escolha = parseInt(prompt(`Digite uma opção:
-    1-Ligar
-    2-Desligar
-    3-Undo
-    4-Mostrar histórico
-    5-Sair`));
+    displayModelo.innerText = meuCarro.modelo;
 
-    switch(escolha){
-        case 1:
-            ligarButton.click();
-            break;
-        case 2:
-            desligarButton.click();
-            break;
-        case 3:
-            undoButton.click();
-            break; 
-        case 4:
-            let h = historico.getHistorico();
-            let lista = "";
-            for(c of h){
-                if(c === ligarCommand){
-                    lista += "- Ligar \n";
-                } else{
-                    lista += "- Desligar \n"
-                }
-            }
-            alert("== Histórico == \n" + lista);
-            break;
-        case 5:
-            break;
-        default:
-            alert("ERRO: opção digitada inválida!!");
+    if (meuCarro.ligado) {
+        carDisplay.classList.add("ligado");
+        displayStatus.innerText = "LIGADO ⚡";
+    } else {
+        carDisplay.classList.remove("ligado");
+        displayStatus.innerText = "DESLIGADO 🛑";
     }
-} while(escolha != 5);
+
+    // 2. Atualiza Pilha Visual de Histórico
+    const historyList = document.getElementById("historyList");
+    const emptyHistory = document.getElementById("emptyHistory");
+    const listaComandos = historico.getHistorico();
+
+    historyList.innerHTML = "";
+
+    if (listaComandos.length === 0) {
+        emptyHistory.style.display = "block";
+    } else {
+        emptyHistory.style.display = "none";
+        listaComandos.forEach((cmd, index) => {
+            const li = document.createElement("li");
+            const isLigar = cmd instanceof ComandoLigar;
+
+            li.className = `history-item ${isLigar ? 'item-ligar' : 'item-desligar'}`;
+            li.innerHTML = `
+                <span>#${index + 1} new ${cmd.getNome()}()</span>
+                <small>${isLigar ? 'execute() -> ligar()' : 'execute() -> desligar()'}</small>
+            `;
+            historyList.appendChild(li);
+        });
+    }
+}
+
+// Handlers dos Botões de Ação
+function clicarLigar() {
+    const comSucesso = ligarButton.click();
+    const infoText = document.getElementById("architectureText");
+
+    if (comSucesso) {
+        infoText.innerText = "Invoker (ActionButton) executou ComandoLigar.execute() -> Receiver alterou estado do Carro para LIGADO.";
+    } else {
+        infoText.innerText = "O carro já estava ligado! O comando não gerou alteração nem foi para o histórico.";
+    }
+    render();
+}
+
+function clicarDesligar() {
+    const comSucesso = desligarButton.click();
+    const infoText = document.getElementById("architectureText");
+
+    if (comSucesso) {
+        infoText.innerText = "Invoker (ActionButton) executou ComandoDesligar.execute() -> Receiver alterou estado do Carro para DESLIGADO.";
+    } else {
+        infoText.innerText = "O carro já estava desligado! O comando não gerou alteração nem foi para o histórico.";
+    }
+    render();
+}
+
+function clicarUndo() {
+    const comandoRevertido = undoButton.click();
+    const infoText = document.getElementById("architectureText");
+
+    if (comandoRevertido) {
+        infoText.innerText = `UndoButton removeu o último comando da pilha e chamou ${comandoRevertido.getNome()}.undo().`;
+    } else {
+        infoText.innerText = "Nenhum comando no histórico para desfazer!";
+    }
+    render();
+}
+
+function atualizarModelo() {
+    const inputModelo = document.getElementById("modeloCarro").value;
+    meuCarro.modelo = inputModelo || "Carro";
+    render();
+}
+
+function voltar() {
+    window.location.href = "../index.html";
+}
+
+// Inicializa a tela
+render();
