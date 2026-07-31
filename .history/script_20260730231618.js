@@ -1,0 +1,3 @@
+function irParaStrategy(){
+    window.location.
+}

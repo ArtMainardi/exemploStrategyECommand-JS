@@ -1,0 +1,51 @@
+// Interface:
+class Material{
+    calcularValor(precoBase){
+        return precoBase;
+    }
+}
+// Classes filhas:
+class MaterialCaro extends Material{
+    calcularValor(precoBase) { 
+        return precoBase * 3.5
+    }
+}
+class MaterialBarato extends Material{
+    calcularValor(precoBase) {
+        return precoBase; 
+    }
+}
+// Classe principal:
+class Faca {
+    constructor(nome, precoBase, Material){
+        this.nome = nome
+        this.precoBase = precoBase
+        this.material = Material
+    }
+    setMaterial(novaEstrategia){ 
+        this.material = novaEstrategia
+    }
+    obterPrecoFinal(){ 
+        return this.material.calcularValor(this.precoBase);
+    }
+}
+
+// === MAIN ===
+// Define dados:
+let nome = prompt("Digite o nome da sua faca: ");
+let valor = parseDouble(prompt("Digite preço da faca: "));
+// Cria objeto:
+let minhaFaca = new Faca(nome, valor);
+
+// Define tipo de material:
+let verify = false;
+do{
+    let tipoFaca = parseInt(prompt(`1-Material Caro\n2-Material Barato`));
+    if(tipoFaca == 1){
+    minhaFaca.setEstrategia(new MaterialCaro())
+    }else{
+        minhaFaca.setEstrategia(new MaterialBarato())
+    }
+}
+
+alert("Strategy - Preço da faca:"+ "R$" + minhaFaca.obterPrecoFinal())
