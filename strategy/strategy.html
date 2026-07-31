@@ -11,12 +11,12 @@
     <header>
         <button class="btn-voltar" onclick="voltar()">← Voltar</button>
         <h1>Padrão Strategy na Prática</h1>
-        <p>Troque a estratégia de cálculo de material em tempo de execução</p>
+        <p>Mesma interface, implementações diferentes trocadas em tempo de execução</p>
     </header>
 
     <main class="dashboard">
         <section class="card config-card">
-            <h2>1. Dados do Objeto (Faca)</h2>
+            <h2>1. Configuração do Objeto (Faca)</h2>
             
             <div class="form-group">
                 <label for="nomeFaca">Nome da Faca:</label>
@@ -28,39 +28,45 @@
                 <input type="number" id="precoBase" value="100" min="0" oninput="atualizarFaca()">
             </div>
 
-            <h2>2. Escolha a Estratégia (Material)</h2>
+            <h2>2. Selecione a Estratégia Concreta</h2>
             <div class="strategy-selector">
                 <button class="btn-option active" id="btnBarato" onclick="selecionarEstrategia('barato')">
-                    Material Barato
-                    <span>(Multiplicador 1.0x)</span>
+                    MaterialBarato
+                    <span>Multiplicador: 1.5x</span>
                 </button>
                 <button class="btn-option" id="btnCaro" onclick="selecionarEstrategia('caro')">
-                    Material Caro
-                    <span>(Multiplicador 3.5x)</span>
+                    MaterialCaro
+                    <span>Multiplicador: 2.5x</span>
                 </button>
             </div>
         </section>
 
         <section class="card preview-card">
-            <h2>Resultado Visual</h2>
+            <h2>3. Inspeção do Padrão Strategy</h2>
             
             <div class="knife-display">
-                <div class="icon">🗡️</div>
                 <h3 id="displayNome">Caçadora de Dragões</h3>
-                
-                <div class="info-badge">
-                    <span>Estratégia Ativa:</span>
-                    <strong id="displayEstrategia">MaterialBarato</strong>
-                </div>
-
+                <div class="icon">🗡️</div>
                 <div class="price-box">
-                    <span>Preço Final:</span>
-                    <h2 id="displayPreco">R$ 100.00</h2>
+                    <span>Preço Final Reorganizado:</span>
+                    <h2 id="displayPreco">R$ 150.00</h2>
                 </div>
             </div>
 
-            <div class="code-explain">
-                <code>faca.setMaterial(new <span id="codeClass">MaterialBarato</span>());</code>
+            <div class="class-inspector">
+                <div class="inspector-header">
+                    <span>🔍 Classe Filha Selecionada:</span>
+                    <strong id="inspectorClassName">MaterialBarato</strong>
+                </div>
+
+                <div class="code-box">
+<pre><code id="codeBlock">class MaterialBarato extends Material {
+    // Mesma assinatura da interface Material
+    calcularValor(precoBase) { 
+        return precoBase * 1.5; <span class="highlight">// <- Apenas essa regra muda!</span>
+    }
+}</code></pre>
+                </div>
             </div>
         </section>
     </main>

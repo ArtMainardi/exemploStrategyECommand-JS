@@ -7,12 +7,12 @@ class Material{
 // Classes filhas:
 class MaterialCaro extends Material{
     calcularValor(precoBase) { 
-        return precoBase * 3.5
+        return precoBase * 2.5
     }
 }
 class MaterialBarato extends Material{
     calcularValor(precoBase) {
-        return precoBase; 
+        return precoBase * 1.5; 
     }
 }
 // Classe principal:
@@ -30,35 +30,64 @@ class Faca {
     }
 }
 
-// === MAIN ===
-// Define dados:
-let nome = prompt("Digite o nome da sua faca: ");
-let valor = parseFloat(prompt("Digite preço da faca: "));
-// Cria objeto:
-let minhaFaca = new Faca(nome, valor);
 
-// Define tipo de material:
-let verify = false;
-do{
-    let material = parseInt(prompt(`Digite uma opção:
-        1-Material Caro
-        2-Material Barato
-    `));
-    switch(material){
-        case 1:
-            minhaFaca.setMaterial(new MaterialCaro());
-            verify = true;
-            break;
-        case 2:
-            minhaFaca.setMaterial(new MaterialBarato());
-            verify = true;
-            break;
-        default:
-            alert("ERRO: opção digitada inválida!");
+// === INTEGRAÇÃO COM A TELA ===
+
+const minhaFaca = new Faca("Caçadora de Dragões", 100, new MaterialBarato());
+
+function atualizarFaca() {
+    const nomeInput = document.getElementById("nomeFaca").value;
+    const precoInput = parseFloat(document.getElementById("precoBase").value) || 0;
+
+    minhaFaca.nome = nomeInput || "Sem nome";
+    minhaFaca.precoBase = precoInput;
+
+    document.getElementById("displayNome").innerText = minhaFaca.nome;
+    document.getElementById("displayPreco").innerText = `R$ ${minhaFaca.obterPrecoFinal().toFixed(2)}`;
+}
+
+function selecionarEstrategia(tipo) {
+    const btnBarato = document.getElementById("btnBarato");
+    const btnCaro = document.getElementById("btnCaro");
+    const inspectorClassName = document.getElementById("inspectorClassName");
+    const codeBlock = document.getElementById("codeBlock");
+
+    if (tipo === 'barato') {
+        minhaFaca.setMaterial(new MaterialBarato());
+        
+        btnBarato.classList.add("active");
+        btnCaro.classList.remove("active");
+
+        // Atualiza a visualização do código da classe selecionada
+        inspectorClassName.innerText = "MaterialBarato";
+        codeBlock.innerHTML = `class MaterialBarato extends Material {
+    // Mesma assinatura da interface Material
+    calcularValor(precoBase) { 
+        return precoBase * 1.5; <span class="highlight">// Multiplicador 1.5x</span>
     }
-} while(!verify);
+}`;
+    } else {
+        minhaFaca.setMaterial(new MaterialCaro());
+        
+        btnCaro.classList.add("active");
+        btnBarato.classList.remove("active");
 
-alert(`=== MINHA FACA ===
-    Nome: ${minhaFaca.nome}
-    Preço final: R$${minhaFaca.obterPrecoFinal()}
-`);
+        // Atualiza a visualização do código da classe selecionada
+        inspectorClassName.innerText = "MaterialCaro";
+        codeBlock.innerHTML = `class MaterialCaro extends Material {
+    // Mesma assinatura da interface Material
+    calcularValor(precoBase) { 
+        return precoBase * 2.5; <span class="highlight">// Multiplicador 2.5x</span>
+    }
+}`;
+    }
+
+    atualizarFaca();
+}
+
+function voltar() {
+    window.location.href = "../index.html";
+}
+
+// Inicialização
+atualizarFaca();

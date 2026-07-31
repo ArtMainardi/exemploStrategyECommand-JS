@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demonstração - Strategy Pattern</title>
+    <link rel="stylesheet" href="strategy-style.css">
+</head>
+<body>
+
+    <header>
+        <button class="btn-voltar" onclick="voltar()">← Voltar</button>
+        <h1>Padrão Strategy na Prática</h1>
+        <p>Mesma interface, implementações diferentes trocadas em tempo de execução</p>
+    </header>
+
+    <main class="dashboard">
+        <section class="card config-card">
+            <h2>1. Configuração do Objeto (Faca)</h2>
+            
+            <div class="form-group">
+                <label for="nomeFaca">Nome da Faca:</label>
+                <input type="text" id="nomeFaca" value="Caçadora de Dragões" oninput="atualizarFaca()">
+            </div>
+
+            <div class="form-group">
+                <label for="precoBase">Preço Base (R$):</label>
+                <input type="number" id="precoBase" value="100" min="0" oninput="atualizarFaca()">
+            </div>
+
+            <h2>2. Selecione a Estratégia Concreta</h2>
+            <div class="strategy-selector">
+                <button class="btn-option active" id="btnBarato" onclick="selecionarEstrategia('barato')">
+                    MaterialBarato
+                    <span>Multiplicador: 1.5x</span>
+                </button>
+                <button class="btn-option" id="btnCaro" onclick="selecionarEstrategia('caro')">
+                    MaterialCaro
+                    <span>Multiplicador: 2.5x</span>
+                </button>
+            </div>
+        </section>
+
+        <section class="card preview-card">
+            <h2>3. Inspeção do Padrão Strategy</h2>
+            
+            <div class="knife-display">
+                <h3 id="displayNome">Caçadora de Dragões</h3>
+                <div class="price-box">
+                    <span>Preço Final Reorganizado:</span>
+                    <h2 id="displayPreco">R$ 150.00</h2>
+                </div>
+            </div>
+
+            <div class="class-inspector">
+                <div class="inspector-header">
+                    <span>🔍 Classe Filha Selecionada:</span>
+                    <strong id="inspectorClassName">MaterialBarato</strong>
+                </div>
+
+                <div class="code-box">
+<pre><code id="codeBlock">class MaterialBarato extends Material {
+    // Mesma assinatura da interface Material
+    calcularValor(precoBase) { 
+        return precoBase * 1.5; <span class="highlight">// <- Apenas essa regra muda!</span>
+    }
+}</code></pre>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="strategy-script.js"></script>
+</body>
+</html>
