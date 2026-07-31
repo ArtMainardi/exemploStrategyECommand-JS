@@ -58,7 +58,12 @@ do{
     }
 } while(!verify);
 
+// Apresentação dos dados:
 alert(`=== MINHA FACA ===
-    Nome: ${minhaFaca.nome}
-    Preço final: R$${minhaFaca.obterPrecoFinal()}
+Nome: ${minhaFaca.nome}
+Preço final: R$${minhaFaca.obterPrecoFinal()}
+`);
+console.log(`=== MINHA FACA ===
+Nome: ${minhaFaca.nome}
+Preço final: R$${minhaFaca.obterPrecoFinal()}
 `);
